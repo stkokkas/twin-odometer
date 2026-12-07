@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 The Twin Odometer contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Re-runs the tests and the experiment on every push, on three Python versions,
+# and keeps the results as a downloadable artifact.
+name: reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m twin_odometer.experiment
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-python-${{ matrix.python-version }}
+          path: results/

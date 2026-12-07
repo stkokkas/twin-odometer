@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 The Twin Odometer contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Everything the experiment depends on. The thresholds in [check] are fixed
+# here before the first run. Changing them after seeing results makes a new
+# experiment, which must be reported as such.
+
+[cohorts]
+# Three separate synthetic cohorts. The meter's population model is fitted on
+# the first, the trained attacker on the second, and both are evaluated on the
+# third, which neither has seen.
+fit_persons = 6000
+fit_days = 60
+fit_seed = 101
+attack_persons = 6000
+attack_seed = 202
+test_persons = 1000
+test_seed = 303
+days = 30
+
+[releases]
+# One release per day to one recipient (a caregiver app), three typed claims.
+sleep_precision_h = 0.5
+gait_precision_mps = 0.05
+order = ["sleep_duration", "gait_speed", "medication_on_time"]
+
+[meter]
+profiles_per_claim = 8
+smoothing = 0.5
+# The model is refitted on bootstrap resamples of the fitting cohort. The bound
+# the meter reports is this quantile of the resulting bounds, per person.
+bootstrap_resamples = 20
+bootstrap_seed = 404
+bound_quantile = 0.95
+
+[attack]
+seed = 505
+
+[check]
+horizons = [1, 30]
+# Check A (the draft proposal's wording): the claim fails at a horizon if the
+# trained attacker's stated belief exceeds the meter's bound for more than
+# this share of test persons.
+max_share_over_bound = 0.05
+# Check B: among the persons where the attacker's stated belief exceeds the
+# bound, the value it claims must not be true more often than the bound
+# allows (one-sided exact test at this level). This separates real extra
+# knowledge from an overconfident attacker.
+alpha = 0.05
+# Which check the claim stands on: "realised" (B) or "stated" (A).
+primary = "realised"

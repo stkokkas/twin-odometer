@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 The Twin Odometer contributors
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Twin Odometer: a person-held meter for what a health twin's outputs reveal over time"
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: Kokkas
+    given-names: Stylianos
+    orcid: "https://orcid.org/0000-0002-1639-0635"
+    affiliation: "Centre for Research and Technology Hellas (CERTH), Information Technologies Institute"
+  - family-names: Mazi
+    given-names: Mariana
+    orcid: "https://orcid.org/0009-0001-0899-7736"
+    affiliation: "Centre for Research and Technology Hellas (CERTH), Information Technologies Institute"
+  - family-names: Segkouli
+    given-names: Sofia
+    orcid: "https://orcid.org/0000-0001-7862-0451"
+    affiliation: "Centre for Research and Technology Hellas (CERTH), Information Technologies Institute"
+  - family-names: Votis
+    given-names: Konstantinos
+    orcid: "https://orcid.org/0000-0001-6381-8326"
+    affiliation: "Centre for Research and Technology Hellas (CERTH), Information Technologies Institute"
+  - family-names: Tzovaras
+    given-names: Dimitrios
+    orcid: "https://orcid.org/0000-0001-6915-6722"
+    affiliation: "Centre for Research and Technology Hellas (CERTH), Information Technologies Institute"
+abstract: >-
+  A meter, kept on the person's device, that keeps one account per recipient of
+  a personal health twin's outputs and reports an upper bound on how far each
+  recipient's belief about one undisclosed attribute can have moved from its
+  prior. It uses pointwise maximal leakage computed under a population model,
+  and is tested against trained and Bayes-optimal attribute-inference attacks
+  on synthetic data only.
+keywords:
+  - digital twin
+  - privacy
+  - pointwise maximal leakage
+  - attribute inference
+  - synthetic data

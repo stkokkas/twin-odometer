@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The Twin Odometer contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Exact versions used to produce the reference results. Tested on Python 3.11-3.13.
+cloudpickle==3.1.3
+joblib==1.6.0
+numpy==2.3.5
+scikit-learn==1.7.2
+scipy==1.16.3
+threadpoolctl==3.8.0

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The Twin Odometer contributors
+# SPDX-License-Identifier: Apache-2.0
+.venv/
+results/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
